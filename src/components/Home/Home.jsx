@@ -1,11 +1,110 @@
-import React, { useEffect, useRef } from "react";
+// import React from "react";
+// import { useTranslation } from "react-i18next";
+// import "./Home.scss";
+// import DesktopBg from "../../assets/desktop.jpeg";
+// import MobileBg from "../../assets/mobile.jpeg";
+
+// export default function Home() {
+//   const { t } = useTranslation();
+
+//   return (
+//     <section id="hero" className="hero">
+//       {/* Fundo: imagem desktop por padrão, imagem mobile até 768px */}
+//       <picture className="hero__picture">
+//         <source media="(max-width: 768px)" srcSet={MobileBg} />
+//         <img
+//           src={DesktopBg}
+//           alt=""
+//           className="hero__bg"
+//           loading="eager"
+//           decoding="async"
+//           aria-hidden="true"
+//         />
+//       </picture>
+
+//       <div className="hero__overlay"></div>
+
+//       <div className="hero__content">
+//         <h1 className="hero__name">Samuel Lazarin</h1>
+//         <h2 className="hero__subtitle">{t("hero.role")}</h2>
+
+//         <h3 className="hero__tech-subtitle">
+//           <span>{t("hero.subtitle")}</span>
+//         </h3>
+
+//         <div className="hero__socials">
+//           <a
+//             href="https://www.linkedin.com/in/samuel-lazarin/"
+//             target="_blank"
+//             rel="noreferrer"
+//             className="hero__social-link"
+//           >
+//             LinkedIn
+//           </a>
+//           <a
+//             href="https://github.com/Lazarin123"
+//             target="_blank"
+//             rel="noreferrer"
+//             className="hero__social-link"
+//           >
+//             GitHub
+//           </a>
+//           <a
+//             href="https://www.instagram.com/sam_lazarin"
+//             target="_blank"
+//             rel="noreferrer"
+//             className="hero__social-link"
+//           >
+//             Instagram
+//           </a>
+//         </div>
+//       </div>
+
+//       <a href="#about" className="hero__scroll">
+//         <span>↓</span>
+//         <p>{t("hero.scroll_down")}</p>
+//       </a>
+//     </section>
+//   );
+// }
+
+import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "./Home.scss";
-import VideoHome from "../../assets/hero-video.mp4";
+import VideoDesktop from "../../assets/video-desktop.mp4";
+import VideoMobile from "../../assets/video-mobile.mp4";
+
+const MOBILE_BREAKPOINT = "(max-width: 768px)";
 
 export default function Home() {
   const { t } = useTranslation();
   const videoRef = useRef(null);
+
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia(MOBILE_BREAKPOINT).matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const mediaQuery = window.matchMedia(MOBILE_BREAKPOINT);
+    const handleMediaChange = (event) => {
+      setIsMobile(event.matches);
+    };
+
+    setIsMobile(mediaQuery.matches);
+
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener("change", handleMediaChange);
+      return () => mediaQuery.removeEventListener("change", handleMediaChange);
+    }
+
+    mediaQuery.addListener(handleMediaChange);
+    return () => mediaQuery.removeListener(handleMediaChange);
+  }, []);
+
+  const currentVideoSrc = isMobile ? VideoMobile : VideoDesktop;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -17,6 +116,9 @@ export default function Home() {
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
+
+    // Garante que a troca entre desktop e mobile carregue e rode o novo vídeo
+    video.load();
 
     const tryPlay = () => {
       const promise = video.play();
@@ -57,13 +159,14 @@ export default function Home() {
       window.removeEventListener("click", onFirstInteraction);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [currentVideoSrc]);
 
   return (
     <section id="hero" className="hero">
-      {/* O vídeo entra aqui, antes do overlay */}
+      {/* Fundo em vídeo: mobile até 768px, desktop acima de 768px */}
       <video
         ref={videoRef}
+        key={currentVideoSrc}
         className="hero__video"
         autoPlay
         loop
@@ -74,7 +177,7 @@ export default function Home() {
         disableRemotePlayback
         aria-hidden="true"
       >
-        <source src={VideoHome} type="video/mp4" />
+        <source src={currentVideoSrc} type="video/mp4" />
         Seu navegador não suporta vídeos.
       </video>
 
