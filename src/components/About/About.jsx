@@ -15,7 +15,7 @@ export default function About() {
               <div className="front">
                 <div className="img-placeholder">
                   <img
-                    src="Image/Retrato Executivo com Relógio Rosa.png"
+                    src="Image/retato-lazarin.jpeg"
                     alt="Foto Samuel Lazarin"
                   />
                 </div>
