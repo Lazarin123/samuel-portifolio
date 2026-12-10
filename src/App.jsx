@@ -8,8 +8,8 @@ import "./styles/App.scss";
 import Lenis from "lenis";
 
 // images de fundo
-import bgImageDark from "./assets/modoDark.jpg";
-import bgImageLight from "./assets/modoWhite.jpg";
+import bgImageDark from "./assets/modoDark.jpeg";
+import bgImageLight from "./assets/modoWhite.jpeg";
 
 // Componentes
 import Navbar from "./components/Navbar/Navbar";
