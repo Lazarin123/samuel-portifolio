@@ -14,10 +14,7 @@ export default function About() {
             <div className={`card-flip-inner ${isFlipped ? "is-flipped" : ""}`}>
               <div className="front">
                 <div className="img-placeholder">
-                  <img
-                    src="Image/retato-lazarin.jpeg"
-                    alt="Foto Samuel Lazarin"
-                  />
+                  <img src="Image/FOTO1.jpeg" alt="Foto Samuel Lazarin" />
                 </div>
               </div>
               <div className="back">
